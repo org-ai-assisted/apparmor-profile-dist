@@ -20,6 +20,16 @@
   ## uwt
   /{,usr/}bin/mkdir rix,
   /{,usr/}bin/readlink rix,
+  ## This global rix collides with any profile that transitions bash via its own
+  ## Cx/Px (msmtp usr.bin.msmtp: `/{,usr/}bin/bash Cx -> helpers`), failing that
+  ## profile's load -> apparmor.service degraded. Rule priority (apparmor_parser
+  ## 4.1) is the clean fix: a low-priority global rix lets a profile's own bash
+  ## transition win, with NO edit to the ~60 profiles that inherit this and NO
+  ## per-profile drop-in. Needs kernel support -- the feature path
+  ## /sys/kernel/security/apparmor/features/policy/rules/priority must exist
+  ## (absent on the Qubes kernel; confirm on a Kicksecure kernel). Enable by
+  ## uncommenting once supported:
+  ##   priority=-1 /{,usr/}bin/bash rix,
   /{,usr/}bin/bash rix,
   /{,usr/}bin/grep rix,
 
