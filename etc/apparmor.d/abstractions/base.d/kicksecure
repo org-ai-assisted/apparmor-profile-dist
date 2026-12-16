@@ -20,6 +20,9 @@
   ## uwt
   /{,usr/}bin/mkdir rix,
   /{,usr/}bin/readlink rix,
+  ## The bash rule below breaks some profiles, such as the one for msmtp. There
+  ## are lots of rules in this file that are potentially problematic. Consider
+  ## removing as many of them as possible.
   /{,usr/}bin/bash rix,
   /{,usr/}bin/grep rix,
 
