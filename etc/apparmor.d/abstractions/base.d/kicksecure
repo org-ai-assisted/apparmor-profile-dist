@@ -20,10 +20,11 @@
   ## uwt
   /{,usr/}bin/mkdir rix,
   /{,usr/}bin/readlink rix,
-  ## The bash rule below breaks some profiles, such as the one for msmtp. There
-  ## are lots of rules in this file that are potentially problematic. Consider
-  ## removing as many of them as possible.
-  /{,usr/}bin/bash rix,
+  ## Low priority, so a profile's own bash transition (msmtp: 'Cx -> helpers')
+  ## wins. At equal priority the two conflict and that profile fails to load,
+  ## which fails apparmor.service. There are lots of rules in this file that are
+  ## potentially problematic. Consider removing as many of them as possible.
+  priority=-1 /{,usr/}bin/bash rix,
   /{,usr/}bin/grep rix,
 
   ## uwt
