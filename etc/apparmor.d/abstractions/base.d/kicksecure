@@ -20,21 +20,23 @@
   ## uwt
   /{,usr/}bin/mkdir rix,
   /{,usr/}bin/readlink rix,
-  ## Low priority, so a profile's own bash transition (msmtp: 'Cx -> helpers')
-  ## wins. At equal priority the two conflict and that profile fails to load,
-  ## which fails apparmor.service.
+  ## The bash rule below breaks some profiles, such as the one for msmtp:
+  ## it conflicts with their own bash transition ('Cx -> helpers'), so they
+  ## fail to load, which fails apparmor.service. There are lots of rules in
+  ## this file that are potentially problematic. Consider removing as many of
+  ## them as possible.
+  ##
+  ## 'priority=-1' on this rule would let the profile's own rule win:
   ## "higher priority are given preferences and will completely override
   ## permissions of lower priority rules where they overlap."
   ## -- https://gitlab.com/apparmor/apparmor/-/blob/53074bb9063797743ba8298388dd590b8265ccf7/parser/apparmor.d.pod#L1944-1945
   ##
-  ## python3-apparmor 4.1.0 (aa-enforce, aa-complain, ...) cannot parse this
-  ## rule. Upstream supports it since 4.1.1:
+  ## Cannot be used with python3-apparmor 4.1.0 (Debian trixie): aa-enforce,
+  ## aa-complain and others then fail with "Syntax Error: Unknown line found
+  ## in file" (tested). Upstream supports it since 4.1.1:
   ## "utils: add support for priority rule prefix"
   ## -- https://gitlab.com/apparmor/apparmor/-/commit/c0fcd1698b2562f4c7cbfb3eda0c8c818b37ac57
-  ##
-  ## There are lots of rules in this file that are potentially problematic.
-  ## Consider removing as many of them as possible.
-  priority=-1 /{,usr/}bin/bash rix,
+  /{,usr/}bin/bash rix,
   /{,usr/}bin/grep rix,
 
   ## uwt
