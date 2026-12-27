@@ -7,6 +7,8 @@
 ## workflow runtime.
 
 dist-ai-tests:
+  ## apparmor-utils: the suite runs aa-enforce over the abstraction.
+  apt-packages: "apparmor apparmor-utils safe-rm"
   ## live-mode-apparmor sources helper-scripts' live-mode.sh by the
   ## '${HELPER_SCRIPTS_PATH:-}' path with a relative '# shellcheck source='
   ## directive. Provide helper-scripts as the repo sibling so the
